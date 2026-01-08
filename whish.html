@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Sandhya ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff6a88, #ff99ac);
+  color: #fff;
+  text-align: center;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.page.active {
+  display: block;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 1.15rem;
+  max-width: 650px;
+  margin: 15px auto;
+  line-height: 1.7;
+}
+
+input {
+  padding: 12px;
+  width: 260px;
+  border-radius: 25px;
+  border: none;
+  font-size: 1rem;
+  text-align: center;
+}
+
+button {
+  background: #fff;
+  color: #ff4f7b;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.hint {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-top: 10px;
+}
+
+.heart {
+  font-size: 4.2rem;
+  animation: beat 1s infinite;
+  margin: 20px 0;
+}
+
+@keyframes beat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>🔐 A Locked Birthday Message</h1>
+  <p>
+    This page is locked.<br>
+    Only one person in this world knows the key.
+  </p>
+
+  <input type="text" id="secret" placeholder="Enter the secret words">
+  <br><br>
+  <button onclick="checkSecret()">Unlock ❤️</button>
+
+  <div class="hint" id="hint"></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>🧠 A Small Memory Test</h1>
+  <p>
+    Among all moments we shared,<br>
+    which one lives in my heart forever?
+  </p>
+
+  <button onclick="wrong()">Talking on phone 📞</button>
+  <button onclick="nextPage(3)">Holding hands 🤝❤️</button>
+  <button onclick="wrong()">Going out 🍦</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>💭 Choose Carefully</h1>
+  <p>
+    If I describe Sandhya in one feeling,<br>
+    what would she be to me?
+  </p>
+
+  <button onclick="wrong()">Just happiness</button>
+  <button onclick="nextPage(4)">My power, my supporter 💪❤️</button>
+  <button onclick="wrong()">Just love</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h1>🎁 One Last Step</h1>
+  <p>
+    Click only if your heart is ready<br>
+    for something very special…
+  </p>
+
+  <button onclick="nextPage(5)">Open My Heart 💖</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page" id="page5">
+  <h1>🎂 Happy Birthday Bujji ❤️</h1>
+
+  <div class="heart">💖</div>
+
+  <p>
+    On this special day,<br>
+    I want you to know one thing clearly.
+  </p>
+
+  <p>
+    You are not just my love.<br>
+    You are my strength.<br>
+    My power.<br>
+    My supporter.
+  </p>
+
+  <p>
+    From holding hands to holding dreams,<br>
+    I want every step of my life to be with you.
+  </p>
+
+  <h2>Forever yours,<br>Ram 💕</h2>
+
+  <p style="margin-top:30px;font-size:1rem;">
+    Pichhi 💖
+  </p>
+</div>
+
+<script>
+function nextPage(num) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + num).classList.add('active');
+}
+
+function wrong() {
+  alert("Sweet try 😄 But my heart knows the right answer ❤️");
+}
+
+function checkSecret() {
+  const value = document.getElementById('secret').value.trim().toLowerCase();
+  if (value === "i love u bujji") {
+    nextPage(2);
+  } else {
+    document.getElementById('hint').innerText =
+      "Hint: Words you say with love, not with lips ❤️";
+  }
+}
+</script>
+
+</body>
+</html>
